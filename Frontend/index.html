@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>Shelf — Bookstore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-visual"><div class="brand light"><span class="brand-mark">S</span><span>shelf</span></div><div class="auth-quote"><span class="eyebrow">A WORLD BETWEEN COVERS</span><h1>Find your next<br><em>great read.</em></h1><p>A thoughtfully curated place for curious minds.</p></div><div class="auth-foot">Read more. Discover more.</div></section>
+    <section class="auth-panel"><div class="auth-card">
+      <div class="brand dark"><span class="brand-mark">S</span><span>shelf</span></div>
+      <div id="loginFormWrap"><p class="eyebrow">WELCOME BACK</p><h2>Sign in to continue</h2><p class="muted">Access your bookstore workspace.</p>
+        <form id="loginForm" class="form-stack"><label>Username<input name="username" required autocomplete="username" placeholder="Enter your username"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></label><button class="btn primary full">Sign in <span>→</span></button></form>
+        <div class="auth-switch">New to Shelf? <button class="link-btn" data-action="show-register">Create an account</button></div>
+      </div>
+      <div id="registerFormWrap" class="hidden"><p class="eyebrow">JOIN SHELF</p><h2>Create your account</h2><p class="muted">A few details and you're ready to explore.</p>
+        <form id="registerForm" class="form-stack"><div class="form-grid"><label>First name<input name="first_name" required maxlength="50"></label><label>Last name<input name="last_name" required maxlength="50"></label></div><label>Username<input name="username" required maxlength="50" autocomplete="username"></label><label>Email<input name="email" type="email" required maxlength="100"></label><label>Phone number<input name="phone" type="tel" required pattern="\+?[0-9]{7,15}" title="7 to 15 digits, optionally starting with +" placeholder="+201012345678"></label><label>Shipping address<input name="address" required maxlength="255"></label><label>Password<input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></label><button class="btn primary full">Create account <span>→</span></button></form>
+        <div class="auth-switch">Already registered? <button class="link-btn" data-action="show-login">Sign in</button></div>
+      </div>
+    </div></section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar"><div class="brand light"><span class="brand-mark">S</span><span>shelf</span></div><div class="workspace-label" id="workspaceLabel">CUSTOMER WORKSPACE</div><nav id="sideNav"></nav><div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="userAvatar">A</div><div><b id="userName">Account</b><small id="userRole">Customer</small></div></div><button class="logout-btn" data-action="logout"><span>↗</span> Sign out</button></div></aside>
+    <section class="main-area"><header class="topbar"><div><div class="breadcrumb" id="breadcrumb">Workspace / Overview</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="mode-pill" id="modePill">LIVE API</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small" id="topAvatar">A</div></div></header><div id="pageContent" class="page-content"></div><footer class="footer">Shelf Bookstore <span>•</span> Database Systems Project · Fall 2026</footer></section>
+  </div>
+  <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/app.js"></script>
+</body></html>

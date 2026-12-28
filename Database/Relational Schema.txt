@@ -1,0 +1,78 @@
+ACCOUNT(
+    AccountID PK,
+    Username UNIQUE NOT NULL,
+    PasswordHash NOT NULL,
+    Role NOT NULL
+)
+
+CUSTOMER(
+    AccountID PK, FK → ACCOUNT(AccountID),
+    FirstName NOT NULL,
+    LastName NOT NULL,
+    Email UNIQUE NOT NULL,
+    PhoneNumber NOT NULL,
+    ShippingAddress NOT NULL
+)
+
+PUBLISHER(
+    PublisherID PK,
+    PublisherName NOT NULL,
+    Address NOT NULL,
+    Telephone NOT NULL
+)
+
+AUTHOR(
+    AuthorID PK,
+    AuthorName NOT NULL
+)
+
+BOOK(
+    ISBN PK,
+    Title NOT NULL,
+    PublicationYear NOT NULL,
+    SellingPrice NOT NULL,
+    Category NOT NULL,
+    QuantityInStock NOT NULL,
+    Threshold NOT NULL,
+    PublisherID FK → PUBLISHER(PublisherID)
+)
+
+BOOK_AUTHOR(
+    ISBN PK, FK → BOOK(ISBN),
+    AuthorID PK, FK → AUTHOR(AuthorID)
+)
+
+PUBLISHER_ORDER(
+    PublisherOrderID PK,
+    ISBN FK → BOOK(ISBN),
+    QuantityOrdered NOT NULL,
+    OrderDate NOT NULL,
+    OrderStatus NOT NULL
+)
+
+CUSTOMER_ORDER(
+    OrderID PK,
+    CustomerID FK → CUSTOMER(AccountID),
+    OrderDate NOT NULL,
+    TotalPrice NOT NULL
+)
+
+ORDER_ITEM(
+    OrderID PK, FK → CUSTOMER_ORDER(OrderID),
+    ISBN PK, FK → BOOK(ISBN),
+    Quantity NOT NULL,
+    UnitPrice NOT NULL
+)
+
+SHOPPING_CART(
+    CartID PK,
+    CustomerID FK UNIQUE → CUSTOMER(AccountID)
+)
+
+CART_ITEM(
+    CartItemID PK,
+    CartID FK → SHOPPING_CART(CartID),
+    ISBN FK → BOOK(ISBN),
+    Quantity NOT NULL,
+    UNIQUE(CartID, ISBN)
+)

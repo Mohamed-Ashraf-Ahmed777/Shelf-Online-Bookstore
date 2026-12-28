@@ -1,0 +1,4 @@
+Database/TEST_CREDENTIALS.txt
+.env
+.env.*
+!.env.example
